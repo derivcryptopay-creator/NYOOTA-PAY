@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NYOTA Fund</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/3.1.0/css/adminlte.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #FF8C42 0%, #FFD93D 50%, #6BCF7F 100%);
+            font-family: 'Source Sans Pro', sans-serif;
+            min-height: 100vh;
+        }
+        
+        .content-wrapper {
+            margin-left: 0 !important;
+            background: transparent;
+        }
+        
+        .gradient-hero {
+            background: linear-gradient(135deg, #FF8C42 0%, #FFD93D 50%, #6BCF7F 100%);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .process-step {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: white;
+            color: #2D7A3E;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .feature-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-radius: 10px;
+            border: none;
+            background: white;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-apply {
+            border-radius: 50px;
+            font-weight: bold;
+            padding: 15px 40px;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            background: #2D7A3E;
+            border: none;
+            color: white;
+        }
+        
+        .btn-apply:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(45, 122, 62, 0.4);
+            background: #245E31;
+        }
+        
+        .btn-check-status {
+            border-radius: 50px;
+            font-weight: bold;
+            padding: 12px 35px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: white;
+            color: #2D7A3E;
+            border: 2px solid white;
+        }
+        
+        .btn-check-status:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.95);
+            color: #2D7A3E;
+        }
+        
+        .security-badge {
+            display: inline-flex;
+            align-items: center;
+            margin: 0 15px;
+            color: white;
+        }
+        
+        .main-footer {
+            background: linear-gradient(135deg, #2D7A3E 0%, #FFD93D 100%);
+            color: white;
+            padding: 20px 0;
+            margin-top: 40px;
+            margin-left: 0 !important;
+            width: 100%;
+        }
+        
+        .main-footer a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        #hiddenDashboards {
+            animation: fadeIn 0.5s;
+        }
+        
+        .quick-action-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            border: 2px solid #e9ecef;
+        }
+        
+        .quick-action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            border-color: #2D7A3E;
+        }
+        
+        .quick-action-card i {
+            font-size: 32px;
+            color: #2D7A3E;
+            margin-bottom: 10px;
+        }
+        
+        .quick-action-card h6 {
+            color: #2c3e50;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .quick-action-card p {
+            color: #6c757d;
+            font-size: 13px;
+            margin: 0;
+        }
+        
+        .text-primary {
+            color: #2D7A3E !important;
+        }
+        
+        .badge-warning {
+            background: #FFD93D;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrapper">
+        <div class="content-wrapper">
+            <div class="content-header">
+                <div class="container-fluid">
+                    <div class="row mb-4">
+                        <div class="col-sm-12 text-center">
+                            <h3 class="text-primary font-weight-bold" style="font-size: 32px; cursor: pointer; color: white !important;" id="headerTitle" onclick="incrementTapCount()">
+                                <i class="fas fa-hand-holding-usd"></i> NYOTA Fund
+                            </h3>
+                            <p style="color: white; font-weight: 500;">Fast, Flexible & Transparent Loans</p>
+                        </div>
+                    </div>
+                    <div id="hiddenDashboardsContainer"></div>
+                </div>
+            </div>
+
+            <div class="content">
+                <div class="container-fluid">
+                    <!-- Hero -->
+                    <div class="row mb-4">
+                        <div class="col-md-4"></div>
+                        <div class="col-md-4">
+                            <div class="card shadow-lg gradient-hero">
+                                <div class="card-body text-center text-white p-5">
+                                    <span class="badge badge-warning mb-3" style="font-size: 14px;">
+                  <i class="fas fa-star"></i> Special Offer
+                </span>
+                                    <h2 class="font-weight-bold mb-3" style="font-size: 36px;">Get Up To Ksh 100,000</h2>
+                                    <p class="mb-4" style="font-size: 18px;">Low 7.5% interest rate for qualified borrowers</p>
+
+                                    <div class="row text-center mb-4 align-items-center justify-content-center">
+                                        <div class="col-3">
+                                            <div class="mb-2"><span class="process-step">1</span></div><small>Apply</small></div>
+                                        <div class="col-1 px-0"><i class="fas fa-arrow-right text-white"></i></div>
+                                        <div class="col-3">
+                                            <div class="mb-2"><span class="process-step">2</span></div><small style="white-space: nowrap;">Approve</small></div>
+                                        <div class="col-1 px-0"><i class="fas fa-arrow-right text-white"></i></div>
+                                        <div class="col-3">
+                                            <div class="mb-2"><span class="process-step">3</span></div><small>Receive</small></div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <button class="btn btn-primary btn-lg btn-apply shadow" onclick="redirectTo('eligibility')">Apply for Loan →</button>
+                                    </div>
+                                    <div class="mb-3">
+                                        <button class="btn btn-check-status shadow" onclick="redirectTo('check-status')">
+                    <i class="fas fa-search"></i> Check Application Status
+                  </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4"></div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="row mb-4">
+                        <div class="col-md-4"></div>
+                        <div class="col-md-4">
+                            <div class="row">
+                                <div class="col-6 mb-3">
+                                    <div class="quick-action-card" onclick="redirectTo('eligibility')">
+                                        <i class="fas fa-plus-circle"></i>
+                                        <h6>New Loan</h6>
+                                        <p>Apply for a new loan</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 mb-3">
+                                    <div class="quick-action-card" onclick="redirectTo('check-status')">
+                                        <i class="fas fa-clock"></i>
+                                        <h6>Check Status</h6>
+                                        <p>Track your application</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4"></div>
+                    </div>
+
+                    <!-- Features -->
+                    <div class="row">
+                        <div class="col-md-4"></div>
+                        <div class="col-md-4">
+                            <div class="row">
+                                <div class="col-12 mb-3">
+                                    <div class="card shadow-sm feature-card h-100">
+                                        <div class="card-body text-center">
+                                            <div class="mb-3"><i class="fas fa-clock text-primary" style="font-size: 40px;"></i></div>
+                                            <h5 class="text-primary font-weight-bold">Quick Approval</h5>
+                                            <p class="text-muted small">Get pre-approved in minutes with our streamlined digital process.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 mb-3">
+                                    <div class="card shadow-sm feature-card h-100">
+                                        <div class="card-body text-center">
+                                            <div class="mb-3"><i class="fas fa-calendar-alt text-primary" style="font-size: 40px;"></i></div>
+                                            <h5 class="text-primary font-weight-bold">Flexible Terms</h5>
+                                            <p class="text-muted small">Choose loan terms from 30 to 90 days that fit your budget.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 mb-3">
+                                    <div class="card shadow-sm feature-card h-100">
+                                        <div class="card-body text-center">
+                                            <div class="mb-3"><i class="fas fa-shield-alt text-primary" style="font-size: 40px;"></i></div>
+                                            <h5 class="text-primary font-weight-bold">No Hidden Fees</h5>
+                                            <p class="text-muted small">Transparent pricing with no surprises. Know exactly what you'll pay.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Security -->
+                    <div class="row mt-4">
+                        <div class="col-md-4"></div>
+                        <div class="col-md-4">
+                            <div class="text-center">
+                                <div class="security-badge"><i class="fas fa-lock mr-2" style="color: white;"></i><small style="color: white;">Secure</small></div>
+                                <div class="security-badge"><i class="fas fa-certificate mr-2" style="color: white;"></i><small style="color: white;">Licensed</small></div>
+                                <div class="security-badge"><i class="fas fa-user-shield mr-2" style="color: white;"></i><small style="color: white;">Encrypted</small></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="main-footer text-center">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="mb-3">
+                            <a href="#" class="mx-3">Privacy</a>
+                            <a href="#" class="mx-3">Terms</a>
+                            <a href="javascript:void(0)" class="mx-3" onclick="redirectTo('check-status')">Check Status</a>
+                            <a href="#" class="mx-3">Contact</a>
+                        </div>
+                        <strong>&copy; 2025 NYOTA Fund. Licensed by CBK.</strong>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        let tapCount = 0;
+        let tapTimer = null;
+        let dashboardsCreated = false;
+
+        // Centralized redirect function — change URLs here and it updates everywhere
+        function redirectTo(page) {
+            const routes = {
+                'eligibility': 'eligibility.html',
+                'check-status': 'eligibility.html'
+            };
+            window.location.href = routes[page] || page + '.html';
+        }
+
+        function incrementTapCount() {
+            tapCount++;
+            clearTimeout(tapTimer);
+            tapTimer = setTimeout(() => {
+                tapCount = 0;
+            }, 3000);
+
+            if (tapCount >= 7) {
+                const container = document.getElementById('hiddenDashboardsContainer');
+                if (!dashboardsCreated) {
+                    const data = atob('eyJkYXNoYm9hcmRzIjpbeyJ0aXRsZSI6IkFkbWluIERhc2hib2FyZCIsImRlc2MiOiJTeXN0ZW0gQWRtaW5pc3RyYXRpb24iLCJjb2xvciI6ImRhbmdlciIsImljb24iOiJ1c2VyLXNoaWVsZCIsInVybCI6Imh0dHBzOi8vYXBpLm55b3RhZnVuZC5zcGFjZS9hZG1pbi9sb2dpbiJ9LHsidGl0bGUiOiJNYW5hZ2VyIERhc2hib2FyZCIsImRlc2MiOiJNYW5hZ2UgT3BlcmF0aW9ucyIsImNvbG9yIjoiaW5mbyIsImljb24iOiJicmllZmNhc2UiLCJ1cmwiOiJodHRwczovL2FwaS5ueW90YWZ1bmQuc3BhY2UvbWFuYWdlci9sb2dpbiJ9LHsidGl0bGUiOiJMZW5kZXIgRGFzaGJvYXJkIiwiZGVzYyI6Ik1hbmFnZSBMb2FucyAmIEFwcGxpY2F0aW9ucyIsImNvbG9yIjoic3VjY2VzcyIsImljb24iOiJoYW5kLWhvbGRpbmctdXNkIiwidXJsIjoiaHR0cHM6Ly9hcGkubnlvdGFmdW5kLnNwYWNlL2xlbmRlci9sb2dpbiJ9XX0=');
+                    const config = JSON.parse(data);
+                    let dashboardsHTML = '<div class="row justify-content-center mb-4" id="hiddenDashboards"><div class="col-12 text-center mb-3"><h5 style="color: white;">Administrative Access</h5></div>';
+                    config.dashboards.forEach(dash => {
+                        dashboardsHTML += `
+            <div class="col-lg-3 col-md-6 mb-3">
+              <div class="small-box bg-${dash.color} shadow-lg" style="border-radius: 10px;">
+                <div class="inner"><h5 class="font-weight-bold">${dash.title}</h5><p class="mb-0">${dash.desc}</p></div>
+                <div class="icon"><i class="fas fa-${dash.icon}"></i></div>
+                <a href="${dash.url}" class="small-box-footer">Login <i class="fas fa-arrow-circle-right"></i></a>
+              </div>
+            </div>`;
+                    });
+                    dashboardsHTML += '</div>';
+                    container.innerHTML = dashboardsHTML;
+                    dashboardsCreated = true;
+                    if (navigator.vibrate) navigator.vibrate(200);
+                } else {
+                    const dashboards = document.getElementById('hiddenDashboards');
+                    dashboards.style.display = dashboards.style.display === 'none' ? 'flex' : 'none';
+                }
+                tapCount = 0;
+            }
+        }
+    </script>
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon='{"version":"2024.11.0","token":"0076a63b3daf4eb59d31c18761f69801","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}'
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
